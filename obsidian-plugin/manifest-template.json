@@ -1,0 +1,10 @@
+{
+  "id": "virtual-memories",
+  "name": "Virtual Memories",
+  "version": "0.1.0",
+  "minAppVersion": "0.15.0",
+  "description": "Sync notes from cloud MCP server to your Obsidian vault. Enables remote note capture from AI conversations.",
+  "author": "Your Name",
+  "authorUrl": "https://github.com/otrebu/obsidian-plugin-virtual-memories",
+  "isDesktopOnly": false
+}
