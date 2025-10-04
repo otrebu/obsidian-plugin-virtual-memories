@@ -1,0 +1,6 @@
+# Local development environment variables
+# Copy this file to .dev.vars and fill in your values
+
+# Optional: API key for authentication
+# Leave empty for no authentication during development
+API_KEY=your-secret-api-key-here
