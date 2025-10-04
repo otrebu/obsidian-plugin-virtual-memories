@@ -1,0 +1,20 @@
+{
+  "name": "obsidian-virtual-memories",
+  "version": "0.1.0",
+  "description": "MCP server for Obsidian integration with cloud buffer for remote note capture",
+  "private": true,
+  "workspaces": [
+    "mcp-server",
+    "obsidian-plugin"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "dev": "npm run dev --workspaces"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/otrebu/obsidian-plugin-virtual-memories"
+  },
+  "author": "",
+  "license": "MIT"
+}
