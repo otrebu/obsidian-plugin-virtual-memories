@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-mcp-server:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+        cache: 'npm'
+        cache-dependency-path: mcp-server/package-lock.json
+
+    - name: Install dependencies
+      working-directory: mcp-server
+      run: npm ci
+
+    - name: TypeScript check
+      working-directory: mcp-server
+      run: npx tsc --noEmit
+
+  build-obsidian-plugin:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+        cache: 'npm'
+        cache-dependency-path: obsidian-plugin/package-lock.json
+
+    - name: Install dependencies
+      working-directory: obsidian-plugin
+      run: npm ci
+
+    - name: Build plugin
+      working-directory: obsidian-plugin
+      run: npm run build
+
+    - name: Upload artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: obsidian-plugin
+        path: |
+          obsidian-plugin/main.js
+          obsidian-plugin/manifest.json
