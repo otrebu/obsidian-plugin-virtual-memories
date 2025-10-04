@@ -16,6 +16,10 @@ const prod = (process.argv[2] === 'production');
 const manifest = JSON.parse(readFileSync("manifest-template.json", "utf8"));
 writeFileSync("manifest.json", JSON.stringify(manifest, null, 2));
 
+// Copy styles
+const styles = readFileSync("styles-template.css", "utf8");
+writeFileSync("styles.css", styles);
+
 const context = await esbuild.context({
 	banner: {
 		js: banner,

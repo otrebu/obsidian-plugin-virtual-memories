@@ -1,0 +1,7 @@
+/* Virtual Memories Plugin Styles */
+
+/* Add any custom styles for the plugin here */
+
+.virtual-memories-sync-notice {
+    color: var(--text-accent);
+}
