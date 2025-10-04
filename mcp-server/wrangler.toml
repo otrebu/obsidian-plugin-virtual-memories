@@ -1,0 +1,14 @@
+name = "obsidian-mcp-server"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+
+[env.production]
+vars = { ENVIRONMENT = "production" }
+
+[[kv_namespaces]]
+binding = "NOTES_KV"
+id = "preview_id"
+
+[[env.production.kv_namespaces]]
+binding = "NOTES_KV"
+id = "production_id"

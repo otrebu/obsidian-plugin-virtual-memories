@@ -1,0 +1,19 @@
+{
+  "name": "obsidian-mcp-server",
+  "version": "0.1.0",
+  "description": "Cloudflare MCP server for Obsidian integration",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241218.0",
+    "wrangler": "^3.94.0",
+    "typescript": "^5.7.2"
+  }
+}
