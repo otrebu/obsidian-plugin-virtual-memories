@@ -105,6 +105,41 @@ export default {
       });
     }
 
+    // Fetch endpoint for Obsidian plugin to retrieve notes
+    if (url.pathname === '/fetch' && request.method === 'GET') {
+      // Check API key if configured
+      const apiKey = env.API_KEY;
+      if (apiKey) {
+        const authHeader = request.headers.get('Authorization');
+        if (!authHeader || authHeader !== `Bearer ${apiKey}`) {
+          return new Response(JSON.stringify({ error: 'Unauthorized' }), {
+            status: 401,
+            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+          });
+        }
+      }
+
+      // Get all notes from KV (keys starting with "note:")
+      const notes: { noteName: string; content: string }[] = [];
+
+      // List all keys with prefix "note:"
+      const list = await env.NOTES_KV.list({ prefix: 'note:' });
+
+      for (const key of list.keys) {
+        const content = await env.NOTES_KV.get(key.name);
+        if (content) {
+          const noteName = key.name.replace('note:', '');
+          notes.push({ noteName, content });
+          // Delete the note after fetching to prevent duplicates
+          await env.NOTES_KV.delete(key.name);
+        }
+      }
+
+      return new Response(JSON.stringify({ notes }), {
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
     // Health check
     if (url.pathname === '/' || url.pathname === '/health') {
       return new Response(
