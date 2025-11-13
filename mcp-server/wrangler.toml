@@ -5,10 +5,19 @@ compatibility_date = "2024-12-01"
 [env.production]
 vars = { ENVIRONMENT = "production" }
 
+# KV Namespace for storing notes
+# IMPORTANT: Replace these placeholder IDs with your actual KV namespace IDs
+#
+# To create KV namespaces, run:
+#   wrangler kv:namespace create "NOTES_KV"
+#   wrangler kv:namespace create "NOTES_KV" --preview
+#
+# Then update the IDs below with the values from the command output
+
 [[kv_namespaces]]
 binding = "NOTES_KV"
-id = "preview_id"
+id = "preview_id"  # Replace with your preview namespace ID
 
 [[env.production.kv_namespaces]]
 binding = "NOTES_KV"
-id = "production_id"
+id = "production_id"  # Replace with your production namespace ID

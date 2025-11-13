@@ -18,10 +18,8 @@ jobs:
       with:
         node-version: '20'
         cache: 'npm'
-        cache-dependency-path: mcp-server/package-lock.json
 
     - name: Install dependencies
-      working-directory: mcp-server
       run: npm ci
 
     - name: TypeScript check
@@ -39,10 +37,8 @@ jobs:
       with:
         node-version: '20'
         cache: 'npm'
-        cache-dependency-path: obsidian-plugin/package-lock.json
 
     - name: Install dependencies
-      working-directory: obsidian-plugin
       run: npm ci
 
     - name: Build plugin
@@ -56,3 +52,4 @@ jobs:
         path: |
           obsidian-plugin/main.js
           obsidian-plugin/manifest.json
+          obsidian-plugin/styles.css

@@ -10,6 +10,30 @@ interface Env {
   API_KEY?: string;
 }
 
+/**
+ * Sanitizes note names to prevent path traversal attacks and ensure valid filenames
+ * @param name - The note name to sanitize
+ * @returns A safe note name
+ */
+function sanitizeNoteName(name: string): string {
+  // Remove path separators and potentially dangerous characters
+  let sanitized = name
+    .replace(/[/\\]/g, '') // Remove path separators
+    .replace(/\.\./g, '') // Remove parent directory references
+    .replace(/[<>:"|?*\x00-\x1F]/g, '') // Remove invalid filename characters
+    .trim();
+
+  // Limit length (max 200 chars for the note name)
+  sanitized = sanitized.slice(0, 200);
+
+  // If empty after sanitization, use default
+  if (!sanitized) {
+    sanitized = 'MCP Inbox';
+  }
+
+  return sanitized;
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
@@ -71,13 +95,16 @@ export default {
             noteName?: string;
           };
 
+          // Sanitize note name to prevent path traversal
+          const safeName = sanitizeNoteName(noteName);
+
           // Get current content from KV
-          const key = `note:${noteName}`;
+          const key = `note:${safeName}`;
           const existing = (await env.NOTES_KV.get(key)) || '';
 
-          // Append new content with timestamp
-          const timestamp = new Date().toISOString();
-          const newContent = existing + `\n\n---\n*Added: ${timestamp}*\n\n${text}`;
+          // Append new content (with separator if content already exists)
+          const separator = existing ? '\n\n' : '';
+          const newContent = existing + separator + text;
 
           // Store back to KV
           await env.NOTES_KV.put(key, newContent);
@@ -86,7 +113,7 @@ export default {
             content: [
               {
                 type: 'text',
-                text: `Successfully queued text for note "${noteName}". It will be synced to Obsidian on next plugin check.`,
+                text: `Successfully queued text for note "${safeName}". It will be synced to Obsidian on next plugin check.`,
               },
             ],
           };
@@ -95,14 +122,13 @@ export default {
         throw new Error(`Unknown tool: ${request.params.name}`);
       });
 
-      // Create SSE transport
+      // Create SSE transport and let it handle the response
       const transport = new SSEServerTransport('/message', request);
       await server.connect(transport);
 
-      return new Response(null, {
-        status: 101,
-        headers: corsHeaders,
-      });
+      // The transport handles the SSE response, so we don't return anything here
+      // This prevents the "Response already sent" error
+      return transport.response;
     }
 
     // Fetch endpoint for Obsidian plugin to retrieve notes
